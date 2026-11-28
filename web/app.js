@@ -499,7 +499,7 @@ function sampleKTP() {
   g.fillText('KABUPATEN BOGOR', 640, 120);
   g.textAlign = 'left';
   const rows = [
-    ['NIK', '3201014508900001'],
+    ['NIK', '0000000000000001'],
     ['Nama', 'SITI AMINAH'],
     ['Tempat/Tgl Lahir', 'BOGOR, 05-08-1990'],
     ['Jenis Kelamin', 'PEREMPUAN'],

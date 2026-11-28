@@ -169,7 +169,7 @@ func classify(raw, ctx string) (Type, bool) {
 func separatorsOK(raw string) bool { return !strings.Contains(raw, ".") }
 
 func isNPWPFormatted(raw string) bool {
-	// 99.999.999.9-999.999
+	// DD.DDD.DDD.D-DDD.DDD
 	const pat = "dd.ddd.ddd.d-ddd.ddd"
 	if len(raw) != len(pat) {
 		return false

@@ -2,7 +2,7 @@
 // and from any line-based log stream.
 //
 //	logger := slog.New(slogsensor.New(slog.NewJSONHandler(os.Stdout, nil), slogsensor.Options{}))
-//	logger.Info("daftar", "nik", "3201014508900001") // nik=************0001
+//	logger.Info("daftar", "nik", "0000000000000001") // nik=************0001
 package slogsensor
 
 import (

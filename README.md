@@ -61,7 +61,7 @@ Keluaran `scan` tidak pernah menampilkan nilai asli, jadi aman dipakai di log CI
 ```go
 import "github.com/Emil-02/sensor/pii"
 
-out, findings, err := pii.Redact("NIK 3201014508900001, WA 0812-3456-7890", pii.Options{})
+out, findings, err := pii.Redact("NIK 0000000000000001, WA 0812-3456-7890", pii.Options{})
 // out == "NIK ************0001, WA ****-****-7890"
 
 s := pii.New(pii.Phone, pii.Email) // hanya jenis tertentu
@@ -74,7 +74,7 @@ out, _, _ = s.Redact(text, pii.Options{Mode: pii.ModeLabel})
 import "github.com/Emil-02/sensor/slogsensor"
 
 logger := slog.New(slogsensor.New(slog.NewJSONHandler(os.Stdout, nil), slogsensor.Options{}))
-logger.Info("pendaftaran", "nik", "3201014508900001", "nama", "Budi Santoso")
+logger.Info("pendaftaran", "nik", "0000000000000001", "nama", "Budi Santoso")
 // {"msg":"pendaftaran","nik":"************0001","nama":"B*** S******"}
 ```
 
@@ -86,7 +86,7 @@ Nama key ikut dipakai sebagai konteks: `"rekening", "1234567890"` dikenali sebag
 |---|---|
 | NIK | 16 digit dengan struktur valid (kode provinsi, kab/kota, kecamatan, tanggal lahir, perempuan +40, nomor urut). Selalu dikenali bila ada label "NIK". |
 | Nomor KK | 16 digit dengan konteks "KK" / "Kartu Keluarga" |
-| NPWP | format `99.999.999.9-999.999`, atau 15/16 digit dengan konteks "NPWP" |
+| NPWP | format `DD.DDD.DDD.D-DDD.DDD`, atau 15/16 digit dengan konteks "NPWP" |
 | Nomor HP | seluler Indonesia `08…`, `62…`, `+62…`, dengan atau tanpa pemisah |
 | Rekening | 7–18 digit dengan konteks: "rek", "a.n.", "VA", nama bank (BCA, BRI, BNI, Mandiri, BSI, Jago, SeaBank, …) |
 | Kartu | 13–19 digit, lolos Luhn, prefiks jaringan kartu yang dikenal |

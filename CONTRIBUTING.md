@@ -8,7 +8,7 @@ Terima kasih sudah mau membantu! Kontribusi paling berharga:
 
 ## Aturan penting
 
-1. **Jangan pernah mengirim data pribadi asli** (foto KTP, NIK, nomor HP orang lain) di issue, PR, atau tes. Buat data sintetis, misalnya NIK `3201014508900001`.
+1. **Jangan pernah mengirim data pribadi asli** (foto KTP, NIK, nomor HP orang lain) di issue, PR, atau tes. Buat data sintetis, misalnya NIK `0000000000000001`.
 2. Setiap aturan deteksi baru wajib punya tes positif **dan** tes negatif di `pii/pii_test.go` (`TestScan`, `TestNoFalsePositives`).
 3. Jalankan sebelum mengirim PR:
 
