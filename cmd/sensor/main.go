@@ -5,6 +5,7 @@ package main
 
 import (
 	"bufio"
+	"encoding/csv"
 	"encoding/json"
 	"errors"
 	"flag"
@@ -34,6 +35,7 @@ Tanpa file (atau "-"), input dibaca dari stdin:
 
 Flag:
   --types nik,phone,...  jenis yang dideteksi (default: semua)
+  --csv                  (redact) baca header CSV, otomatis untuk file .csv
   --json                 (scan) keluaran JSON
   --mode mask|label|hash (redact) cara menyamarkan, default mask
   -w                     (redact) timpa file aslinya
@@ -194,6 +196,7 @@ func cmdRedact(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	fs.SetOutput(stderr)
 	typesFlag := fs.String("types", "", "jenis yang dideteksi")
 	mode := fs.String("mode", "mask", "mask, label atau hash")
+	csvInput := fs.Bool("csv", false, "gunakan header CSV")
 	inPlace := fs.Bool("w", false, "timpa file aslinya")
 	if err := fs.Parse(args); err != nil {
 		return 2
@@ -228,10 +231,11 @@ func cmdRedact(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	status := 0
 	for _, name := range files {
 		var err error
+		useCSV := *csvInput || strings.EqualFold(filepath.Ext(name), ".csv")
 		if *inPlace {
-			err = redactInPlace(name, scanner, opts)
+			err = redactInPlace(name, scanner, opts, useCSV)
 		} else {
-			err = redactTo(name, stdin, stdout, scanner, opts)
+			err = redactTo(name, stdin, stdout, scanner, opts, useCSV)
 		}
 		if err != nil {
 			fmt.Fprintf(stderr, "%s: %v\n", name, err)
@@ -241,12 +245,15 @@ func cmdRedact(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	return status
 }
 
-func redactTo(name string, stdin io.Reader, w io.Writer, s *pii.Scanner, opts pii.Options) error {
+func redactTo(name string, stdin io.Reader, w io.Writer, s *pii.Scanner, opts pii.Options, useCSV bool) error {
 	r, closeFn, err := open(name, stdin)
 	if err != nil {
 		return err
 	}
 	defer closeFn()
+	if useCSV {
+		return redactCSV(r, w, s, opts)
+	}
 	bw := bufio.NewWriter(w)
 	err = eachLine(r, func(line string) error {
 		out, _, _ := s.Redact(line, opts)
@@ -265,7 +272,7 @@ func redactTo(name string, stdin io.Reader, w io.Writer, s *pii.Scanner, opts pi
 	return err
 }
 
-func redactInPlace(name string, s *pii.Scanner, opts pii.Options) error {
+func redactInPlace(name string, s *pii.Scanner, opts pii.Options, useCSV bool) error {
 	info, err := os.Stat(name)
 	if err != nil {
 		return err
@@ -275,7 +282,7 @@ func redactInPlace(name string, s *pii.Scanner, opts pii.Options) error {
 		return err
 	}
 	defer os.Remove(tmp.Name())
-	if err := redactTo(name, nil, tmp, s, opts); err != nil {
+	if err := redactTo(name, nil, tmp, s, opts, useCSV); err != nil {
 		tmp.Close()
 		return err
 	}
@@ -287,4 +294,55 @@ func redactInPlace(name string, s *pii.Scanner, opts pii.Options) error {
 		return err
 	}
 	return os.Rename(tmp.Name(), name)
+}
+
+func redactCSV(r io.Reader, w io.Writer, s *pii.Scanner, opts pii.Options) error {
+	input := bufio.NewReader(r)
+	bom, _ := input.Peek(3)
+	if string(bom) == "\uFEFF" {
+		input.Discard(3)
+		if _, err := io.WriteString(w, "\uFEFF"); err != nil {
+			return err
+		}
+	}
+	reader := csv.NewReader(input)
+	writer := csv.NewWriter(w)
+	header, err := reader.Read()
+	if errors.Is(err, io.EOF) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	if err = writer.Write(header); err != nil {
+		return err
+	}
+	for {
+		row, err := reader.Read()
+		if errors.Is(err, io.EOF) {
+			break
+		}
+		if err != nil {
+			return err
+		}
+		for i, value := range row {
+			if strings.TrimSpace(value) == "" {
+				continue
+			}
+			kind, known := pii.FieldType(header[i])
+			if known && s.Enabled(kind) {
+				row[i], err = pii.RedactValue(kind, value, opts)
+			} else {
+				row[i], _, err = s.Redact(value, opts)
+			}
+			if err != nil {
+				return err
+			}
+		}
+		if err = writer.Write(row); err != nil {
+			return err
+		}
+	}
+	writer.Flush()
+	return writer.Error()
 }

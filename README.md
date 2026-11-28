@@ -96,7 +96,7 @@ Nama key ikut dipakai sebagai konteks: `"rekening", "1234567890"` dikenali sebag
 
 Deteksi berbasis aturan sehingga mudah diaudit. Angka yang ambigu hanya dilaporkan bila ada kata kunci sebelumnya pada baris yang sama. Hash, UUID, nominal "Rp 1.500.000", timestamp, dan nomor pesanan dijaga agar tidak salah tangkap (lihat `TestNoFalsePositives`).
 
-Keterbatasan: telepon rumah, nomor paspor, dan PDF belum didukung. Nama tanpa label tidak dikenali, termasuk kolom `nama` di CSV karena labelnya hanya ada di baris header. Untuk kasus ini, samarkan kolom tersebut di sumber datanya.
+Keterbatasan: telepon rumah, nomor paspor, dan PDF belum didukung. Untuk CSV berseparator koma, jalankan `sensor redact data.csv` atau `sensor redact --csv < data.csv`. Header seperti `nama` dan `full_name` menentukan kolom yang disamarkan. Sel lain tetap diperiksa dengan aturan teks biasa.
 
 ## Mengembangkan
 
