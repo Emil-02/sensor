@@ -32,6 +32,9 @@ Buka **https://emil-02.github.io/sensor/**:
 
 ## CLI
 
+Unduh binary untuk OS Anda dari [rilis terbaru](https://github.com/Emil-02/sensor/releases/latest)
+(Linux, macOS, Windows; amd64 dan arm64, beserta `checksums.txt`), atau pasang dengan Go:
+
 ```bash
 go install github.com/Emil-02/sensor/cmd/sensor@latest
 ```
