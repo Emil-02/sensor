@@ -15,6 +15,8 @@
 
 > **Pakai AI coding agent?** Pasang [`jaga-skill`](https://github.com/Emil-02/jaga/tree/main/skills/jaga-skill) dengan `npx jaga-skill init` — gate yang menghentikan agent sebelum commit/deploy saat data pribadi atau secret terdeteksi. `sensor` adalah bagian dari aturan di baliknya.
 
+> Bagian dari [amboyy-tools](https://emil-02.github.io/amboyy-tools/): kumpulan tool open source untuk memeriksa kode, aplikasi, dan jaringan sebelum dirilis.
+
 ## Kenapa?
 
 - **Masyarakat:** foto KTP yang dikirim ke "penjual", "HRD", atau "verifikasi" pinjol sering disalahgunakan untuk pinjaman atas nama orang lain. Dengan sensor, Anda bisa menutup data yang tidak diperlukan dan menambahkan watermark *"Hanya untuk verifikasi X · tanggal"*, sehingga foto itu tidak bisa dipakai ulang di tempat lain.
@@ -37,6 +39,12 @@ Unduh binary untuk OS Anda dari [rilis terbaru](https://github.com/Emil-02/senso
 
 ```bash
 go install github.com/Emil-02/sensor/cmd/sensor@latest
+```
+
+Atau lewat Homebrew (macOS/Linux):
+
+```sh
+brew install emil-02/tap/sensor
 ```
 
 ```bash
