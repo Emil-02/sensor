@@ -27,7 +27,7 @@
 Buka **https://emil-02.github.io/sensor/**:
 
 - **Foto KTP/dokumen:** OCR bahasa Indonesia menandai NIK, nama, alamat, dan data lain lalu menutupnya dengan **warna solid** (bukan blur, karena blur bisa dipulihkan). Anda bisa menambah kotak manual (misalnya untuk foto wajah atau tanda tangan) dan memasang watermark tujuan, lalu mengunduh PNG yang **bebas metadata EXIF/GPS**.
-- **Teks:** tempel chat atau data, lalu salin versi yang sudah tersamar.
+- **Teks:** tempel chat atau data, lalu salin versi yang sudah tersamar. Gunakan tombol contoh dokumen atau log untuk melihat hasil dengan data sintetis.
 - Semua kode dan data OCR disajikan dari situs ini sendiri. CSP yang ketat (`connect-src 'self'`) mencegah halaman mengirim data ke server lain.
 
 > OCR bisa salah baca pada foto miring atau buram. Selalu periksa pratinjau sebelum mengunduh.

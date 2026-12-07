@@ -67,6 +67,13 @@ async function updateText() {
 
 textIn.addEventListener('input', updateText);
 textMode.addEventListener('change', updateText);
+for (const button of document.querySelectorAll('[data-text-example]')) {
+  button.addEventListener('click', () => {
+    const example = document.getElementById(button.dataset.textExample);
+    textIn.value = example.content.textContent;
+    updateText();
+  });
+}
 $('#copy').addEventListener('click', async () => {
   await navigator.clipboard.writeText(textOut.textContent);
   $('#copy').textContent = 'Tersalin ✓';
